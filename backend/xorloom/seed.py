@@ -8,6 +8,8 @@ from pathlib import Path
 from xorloom import db
 from xorloom.auth import ensure_default_user
 from xorloom.comb.parser import build_header_bytes, build_tooth_record, parse_comb_buffer
+from xorloom.spindle import version_gate
+from xorloom.spindle.trace_service import build_trace_from_feed
 
 FIXTURE_DIR = Path(__file__).resolve().parents[2] / "fixtures"
 
@@ -46,6 +48,8 @@ def bootstrap_database() -> dict:
             "INSERT OR IGNORE INTO blackbox_versions(version, label, registered) VALUES (?,?,1)",
             (ver, label),
         )
+    conn.commit()
+
     stream = _sample_stream()
     hex_payload = stream.hex()
     feed = conn.execute(
@@ -53,23 +57,28 @@ def bootstrap_database() -> dict:
         ("种子投喂", hex_payload, len(stream)),
     )
     feed_id = feed.lastrowid
-    parsed = parse_comb_buffer(stream)
-    summary = {
-        "tooth_count": len(parsed.teeth),
-        "spindle_id": parsed.header.spindle_id if parsed.header else 0,
-        "scrap": parsed.scrap_reasons,
-    }
-    conn.execute(
-        "INSERT INTO cut_traces(feed_id, tooth_count, spindle_id, summary_json, preview_ok) VALUES (?,?,?,?,?)",
-        (feed_id, len(parsed.teeth), summary["spindle_id"], json.dumps(summary, ensure_ascii=False), 1 if parsed.ok else 0),
+    # 先提交，使迹构建服务的独立连接可见该 feed。
+    conn.commit()
+    # 种子迹与投喂主链路走同一个构建器，summary 含结构化帧头（版本戳），
+    # 保证切削迹预览页 → 升册带戳 → 册内版本面同源一致。
+    build_trace_from_feed(
+        feed_id, registered_versions=version_gate.registered_version_set()
     )
+
     conn.execute(
         "INSERT INTO scrap_blocks(feed_id, reason_code, detail) VALUES (?,?,?)",
         (feed_id, "demo_box", "种子废块演示"),
     )
+    seed_mem_kb, seed_threshold_kb = 640, 1024
     conn.execute(
         "INSERT INTO thermal_samples(loom_id, mem_kb, threshold_kb, xor_digest_hex, kit_green) VALUES (?,?,?,?,?)",
-        (1, 640, 1024, stream[-16:].hex(), 0),
+        (
+            1,
+            seed_mem_kb,
+            seed_threshold_kb,
+            stream[-16:].hex(),
+            1 if seed_mem_kb <= seed_threshold_kb else 0,
+        ),
     )
     conn.execute(
         "INSERT INTO loom_sessions(loom_name, buffer_token, active) VALUES (?,?,?)",
@@ -78,4 +87,5 @@ def bootstrap_database() -> dict:
     conn.commit()
     conn.close()
     write_fixture_bin()
+    parsed = parse_comb_buffer(stream)
     return {"feed_id": feed_id, "bytes": len(stream), "teeth": len(parsed.teeth)}

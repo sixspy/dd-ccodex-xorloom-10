@@ -1,0 +1,29 @@
+[PASS] 本地化 Vue 全局构建加载 — Vue=object
+[PASS] Vue 应用挂载无异常 — mounted
+[PASS] 未登录显示登录页与默认账号提示
+[PASS] 未登录不显示导航 — nav buttons=0
+[PASS] UI 登录成功并写入 token
+[PASS] 干净库门闸灯为绿色通行
+[PASS] 版本登记面渲染 v1/v2/v3 已登记
+[PASS] 正式册初始为空提示
+[PASS] 找到升册表单卡片
+[PASS] 表单默认值 trace=1/version=10/shift=LOOM-VER-3 — ["1","FC-LOOM-VER-3-001","10","LOOM-VER-3","3"]
+[PASS] UI 提交未登记 v10 后出现拒写红 banner（含 reason/废块匣号） —  ⛔ 版本门拒写（HTTP 409）：黑匣版本未登记，版本门拒写：正式切削册零增，拦截已入废块匣 原因码 version_unregistered｜废块匣拦截记录 #2
+[PASS] 门闸拒写灯在 UI 上点亮（红灯+脉冲样式）
+[PASS] 门闸决策流水显示本次 UI 拒写（班次/版本/册号）
+[PASS] 废块匣渲染门闸拦截明细（升册门拦截/班次/版本/册号） — 废块匣 · 拦截归档 刷新废块总数 2版本未登记门闸拦截 1ID原因码归档说明 / 拦截明细时间2版本未登记version_unregistered升册门拦截 班次 LOOM-VER-3 ｜ 版本戳 v10 ｜ 册号 FC-LOOM-VER-3-001 ｜ 织机 3 ｜ 操作人 loom01gate_reason=version_unregistered ｜ trace#1 ｜ feed#12026-12-09 17:13:041dem
+[PASS] 废块匣统计芯片显示版本未登记拦截 ≥1
+[PASS] 温升板 UI：v10 低温仍判齐套不成立（版本未登记） — ⛔ 齐套不成立：版本未登记（温升面 在阈内，登记态 未登记）
+[PASS] 温升板表格同源显示 v10「不齐套·版本未登记」红标
+[PASS] 温升板 UI：已登记 v2 + 低温 => 齐套绿 — ✅ 齐套绿：温升在阈且版本 v2 已登记。
+[PASS] 温升板表格出现 v2 齐套绿行
+[PASS] 迹预览每行有「以此迹升册」按钮
+[PASS] 迹→升册联动：trace_id=1 且版本戳自动带帧内 v2，册号联动 — ["1","FC-LOOM-VER-3-TRACE1-V2","2","LOOM-VER-3","3"]
+[PASS] UI 全链路：已登记 v2 经页面提交升册成功 —  ✅ 升册成功：版本已登记且预览通过，正式切削册已增一行（正式行 #1，状态 promoted） 
+[PASS] 册内版本面表格渲染新行并标「已登记」绿签
+[PASS] 梳状块投喂页可见
+[PASS] 顶栏有登出按钮
+[PASS] 登出后 token 清除且登录页重现
+[PASS] 整个 UI 交互过程无未捕获 JS 错误
+
+===== UI jsdom: 27/27 passed, jsErrors=0, consoleIssues=0 =====

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from xorloom import auth
@@ -34,7 +35,7 @@ def login(body: LoginBody) -> dict[str, Any]:
     user = auth.authenticate(body.username, body.password)
     if not user:
         raise HTTPException(status_code=403, detail="账号或口令错误")
-    token = auth.issue_token(user.username)
+    token = auth.issue_token(user.username, user.display_name)
     return {"token": token, "display_name": user.display_name}
 
 
@@ -75,16 +76,41 @@ class FormalBody(BaseModel):
     trace_id: int
     book_no: str
     version: int = 2
+    shift_code: str | None = Field(default=None, description="班次，如 LOOM-VER-3")
+    loom_id: int | None = None
+    claim_key: str | None = Field(default=None, description="升册幂等主张键，并发同键只成一行")
 
 
 @router.post("/api/spindle/formal/propose")
-def formal_propose(body: FormalBody, user=Depends(require_user)) -> dict[str, Any]:
-    return formal_book.propose_book(body.trace_id, body.book_no, body.version)
+def formal_propose(body: FormalBody, user=Depends(require_user)) -> Any:
+    result = formal_book.propose_book(
+        body.trace_id,
+        body.book_no,
+        body.version,
+        shift_code=body.shift_code,
+        loom_id=body.loom_id,
+        actor=user.username,
+        claim_key=body.claim_key,
+    )
+    status_code = result.pop("http_status", 200) if isinstance(result, dict) else 200
+    if status_code >= 400:
+        return JSONResponse(status_code=status_code, content=result)
+    return result
 
 
 @router.get("/api/spindle/formal")
 def formal_list(user=Depends(require_user)) -> list[dict[str, Any]]:
     return formal_book.list_formal_books()
+
+
+@router.get("/api/spindle/version-gate")
+def version_gate_status(user=Depends(require_user)) -> dict[str, Any]:
+    return version_gate.gate_status()
+
+
+@router.post("/api/spindle/version-gate/ack")
+def version_gate_ack(user=Depends(require_user)) -> dict[str, Any]:
+    return version_gate.ack_reject_lamp()
 
 
 @router.get("/api/scrap/box")
@@ -107,17 +133,32 @@ class HeatSampleBody(BaseModel):
     mem_kb: int
     threshold_kb: int = 1024
     chunk_hex: list[str] = Field(default_factory=list)
+    version: int | None = Field(default=None, description="该采样对应的黑匣版本戳")
 
 
 @router.post("/api/heat/sample")
 def heat_sample(body: HeatSampleBody, user=Depends(require_user)) -> dict[str, Any]:
     chunks = [bytes.fromhex(h) for h in body.chunk_hex if h]
-    return thermal_service.sample_memory(body.loom_id, body.mem_kb, body.threshold_kb, chunks)
+    return thermal_service.sample_memory(
+        body.loom_id, body.mem_kb, body.threshold_kb, chunks, version=body.version
+    )
 
 
 @router.get("/api/versions")
 def versions(user=Depends(require_user)) -> list[dict[str, Any]]:
     return version_gate.registered_versions()
+
+
+class VersionUpsertBody(BaseModel):
+    version: int = Field(ge=0)
+    label: str | None = None
+    registered: bool = True
+
+
+@router.post("/api/versions")
+def version_upsert(body: VersionUpsertBody, user=Depends(require_user)) -> dict[str, Any]:
+    row = version_gate.upsert_version(body.version, body.label, body.registered)
+    return {"ok": True, "version": row, "gate": version_gate.gate_status()}
 
 
 @router.get("/api/cuts")

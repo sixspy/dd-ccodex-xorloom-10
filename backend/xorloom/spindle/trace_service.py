@@ -30,14 +30,17 @@ def store_feed(label: str, raw: bytes) -> int:
         conn.close()
 
 
-def build_trace_from_feed(feed_id: int) -> dict[str, Any]:
+def build_trace_from_feed(
+    feed_id: int,
+    registered_versions: set[int] | frozenset[int] | None = None,
+) -> dict[str, Any]:
     conn = db.connect()
     try:
         row = conn.execute("SELECT raw_hex FROM comb_feeds WHERE id=?", (feed_id,)).fetchone()
         if not row:
             return {"ok": False, "error": "feed_missing"}
         raw = hex_to_bytes(row["raw_hex"])
-        parsed = parse_comb_buffer(raw)
+        parsed = parse_comb_buffer(raw, registered_versions=registered_versions)
         teeth = [
             {
                 "index": t.index,

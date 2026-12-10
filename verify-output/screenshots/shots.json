@@ -1,0 +1,40 @@
+{
+  "base": "http://127.0.0.1:14920",
+  "shots_dir": "/workspace/verify-output/screenshots",
+  "captured": [
+    {
+      "file": "01_login.png",
+      "desc": "登录页（未登录）",
+      "has_login_form": true
+    },
+    {
+      "file": "02_formal.png",
+      "desc": "正式切削册（门闸拒写灯/登记簿/同源标注）",
+      "lamp_red": true,
+      "has_canonical_reject": true,
+      "has_registered_row": true,
+      "has_registry_v10_absent": true
+    },
+    {
+      "file": "03_scrap.png",
+      "desc": "废块匣（version_unregistered 门闸拦截）",
+      "has_gate_intercept_detail": true,
+      "gate_chip": true
+    },
+    {
+      "file": "04_heat.png",
+      "desc": "温升内存板（未登记版本不齐套）",
+      "has_unregistered_red": true,
+      "has_registered_green": true
+    },
+    {
+      "file": "05_trace.png",
+      "desc": "切削迹预览（种子迹帧版本 v2）",
+      "has_seed_v2": true,
+      "has_v10_scrap_trace": true
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "ok": true
+}

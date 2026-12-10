@@ -1,0 +1,20 @@
+
+[unregistered contention] n=64 wall=0.250s p95=170.4ms max=222.3ms
+.
+[registered storm] n=128 wall=1.163s p95=821.5ms max=1081.8ms
+.
+[same claim contention] n=16 wall=0.264s p95=184.5ms winners=1 duplicates=15
+.
+[http uvicorn reject stress] n=48 wall=0.517s http_p95=380.9ms http_max=473.8ms
+.
+=============================== warnings summary ===============================
+tests/test_xorloom10_stress.py::test_http_uvicorn_concurrent_reject_stress
+  /tmp/xlvenv/lib/python3.11/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_xorloom10_stress.py::test_http_uvicorn_concurrent_reject_stress
+  /tmp/xlvenv/lib/python3.11/site-packages/uvicorn/protocols/websockets/websockets_impl.py:16: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 2 warnings in 6.30s

@@ -45,7 +45,11 @@ class ParseOutcome:
     messages: list[str] = field(default_factory=list)
 
 
-def parse_comb_header(buf: bytes, endian: str = "big") -> tuple[CombHeader | None, str | None]:
+def parse_comb_header(
+    buf: bytes,
+    endian: str = "big",
+    registered_versions: frozenset[int] | set[int] | None = None,
+) -> tuple[CombHeader | None, str | None]:
     if len(buf) < HEADER_FIXED_WIDTH:
         return None, "header_short"
     raw = buf[:HEADER_FIXED_WIDTH]
@@ -54,7 +58,10 @@ def parse_comb_header(buf: bytes, endian: str = "big") -> tuple[CombHeader | Non
     if not verify_record_parity(raw):
         return None, "header_xor_fail"
     ver = struct.unpack(">H", raw[4:6])[0]
-    if ver not in REGISTERED_BLACKBOX_VERSIONS:
+    # 运行期由调用方传入登记簿（blackbox_versions）实时集合，保证与升册门同源；
+    # 离线/单测缺省时回落到种子常量集合。
+    allowed = REGISTERED_BLACKBOX_VERSIONS if registered_versions is None else registered_versions
+    if ver not in allowed:
         return None, "version_unregistered"
     width = read_block_width_be(raw, endian=endian)
     ok, reason = validate_block_width(width, buffer_cap=len(buf))
@@ -85,9 +92,13 @@ def parse_tooth_record(record: bytes, block_width: int, index: int, offset: int)
     )
 
 
-def parse_comb_buffer(buf: bytes, endian: str = "big") -> ParseOutcome:
+def parse_comb_buffer(
+    buf: bytes,
+    endian: str = "big",
+    registered_versions: frozenset[int] | set[int] | None = None,
+) -> ParseOutcome:
     out = ParseOutcome(ok=False)
-    header, err = parse_comb_header(buf, endian=endian)
+    header, err = parse_comb_header(buf, endian=endian, registered_versions=registered_versions)
     if err:
         out.scrap_reasons.append(err)
         out.messages.append(f"header_error:{err}")

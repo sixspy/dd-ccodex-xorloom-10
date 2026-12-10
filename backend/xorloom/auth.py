@@ -10,7 +10,9 @@ from xorloom import db
 
 TOKEN_HEADER = "X-Xorloom-Token"
 
-_sessions: dict[str, str] = {}
+# token -> 会话身份。新格式为 dict（登录时固化，鉴权热路径不再查库）；
+# 兼容历史的 token -> username 字符串。
+_sessions: dict[str, object] = {}
 
 
 @dataclass(slots=True)
@@ -54,9 +56,12 @@ def authenticate(username: str, password: str) -> UserRow | None:
         conn.close()
 
 
-def issue_token(username: str) -> str:
+def issue_token(username: str, display_name: str | None = None) -> str:
     token = secrets.token_urlsafe(24)
-    _sessions[token] = username
+    _sessions[token] = {
+        "username": username,
+        "display_name": display_name or username,
+    }
     return token
 
 
@@ -67,8 +72,16 @@ def revoke_token(token: str) -> None:
 def user_from_token(token: str | None) -> UserRow | None:
     if not token:
         return None
-    username = _sessions.get(token)
-    if not username:
+    session = _sessions.get(token)
+    if isinstance(session, dict):
+        return UserRow(
+            id=0,
+            username=str(session.get("username", "")),
+            display_name=str(session.get("display_name", "")),
+        )
+    if isinstance(session, str):  # 兼容旧格式 token -> username
+        username = session
+    else:
         return None
     conn = db.connect()
     try:

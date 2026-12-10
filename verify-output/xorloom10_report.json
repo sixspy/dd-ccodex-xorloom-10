@@ -1,0 +1,577 @@
+{
+  "task": "xorloom-10",
+  "path": "A-hard-reject",
+  "shift": "LOOM-VER-3",
+  "unregistered_version": 10,
+  "passed": 48,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "健康检查 /health",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"service\":\"xorloom\",\"port\":14911}"
+    },
+    {
+      "name": "登录面：错误口令被拒(403)",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "登录面：loom01 登录并取回身份",
+      "ok": true,
+      "detail": "{'username': 'loom01', 'display_name': '主轴织工'}"
+    },
+    {
+      "name": "未带令牌访问正式册被拒(401)",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "首页包含可见页面文案：正式切削册",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页包含可见页面文案：废块匣",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页包含可见页面文案：温升内存板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页包含可见页面文案：切削迹预览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页包含可见页面文案：登录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "本地化 Vue 资源可访问",
+      "ok": true,
+      "detail": "200 157924B"
+    },
+    {
+      "name": "版本登记面：v10 当前不是有效登记",
+      "ok": true,
+      "detail": "registry={1: True, 2: True, 3: True}"
+    },
+    {
+      "name": "版本登记面：种子 v1/v2/v3 已登记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已登记 v2 正规升册成功(200)",
+      "ok": true,
+      "detail": "200 {\"ok\":true,\"decision\":\"allowed\",\"formal_id\":1,\"status\":\"promoted\",\"version\":2,\"version_registered\":true,\"claim_key\":\"demo-loom-ver-3-v2-formal\",\"gate_decision_i"
+    },
+    {
+      "name": "切削迹预览面：v10 帧被同源判 version_unregistered",
+      "ok": true,
+      "detail": "parse_ok=False reasons=['version_unregistered']"
+    },
+    {
+      "name": "最新迹即 v10 废迹且 preview_ok=0",
+      "ok": true,
+      "detail": "trace_id=2"
+    },
+    {
+      "name": "争用：两台织机的未登记升册均被 409 硬拒",
+      "ok": true,
+      "detail": "[{\"status\": 409, \"body\": {\"ok\": false, \"decision\": \"rejected\", \"error\": \"version_unregistered\", \"reason\": \"version_unregistered\", \"version\": 10, \"shift_code\": \"LOOM-VER-3\", \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"scrap_id\": 4, \"gate_decision_id\": 3, \"reject_lit\": true, \"message\": \"黑匣版本未登记，版本门拒写：正式切削册零增，拦截已入废块匣\"}}, {\"status\": 409, \"body\": {\"ok\": false, \"decision\": \"rejected\", \"error\":"
+    },
+    {
+      "name": "甲路径 canonical：LOOM-VER-3/v10 升册返回 409",
+      "ok": true,
+      "detail": "409 {\"ok\":false,\"decision\":\"rejected\",\"error\":\"version_unregistered\",\"reason\":\"version_unregistered\",\"version\":10,\"shift_code\":\"LOOM-VER-3\",\"trace_id\":2,\"book_no\":\"FC-LOOM-VER-3-XORLOOM10\",\"scrap_id\":5,\"g"
+    },
+    {
+      "name": "甲路径 canonical：响应 ok=false 且 reason=version_unregistered",
+      "ok": true,
+      "detail": "{\"ok\": false, \"decision\": \"rejected\", \"error\": \"version_unregistered\", \"reason\": \"version_unregistered\", \"version\": 10, \"shift_code\": \"LOOM-VER-3\", \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"scrap_id\": 5, \"gate_decision_id\": 4, \"reject_lit\": true, \"message\": \"黑匣版本未登记，版本门拒写：正式切削册零增，拦截已入废块匣"
+    },
+    {
+      "name": "正式行零增（仅此前 1 条已登记 v2 示范行）",
+      "ok": true,
+      "detail": "before=0 after=1"
+    },
+    {
+      "name": "册内版本面：formal_cuts 不存在任何 v10 行",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "册内版本面与登记簿同源（每行标注 == blackbox_versions）",
+      "ok": true,
+      "detail": "[[1, 2, true]]"
+    },
+    {
+      "name": "册内版本面：v2 示范行标注已登记/可入账",
+      "ok": true,
+      "detail": "{'id': 1, 'trace_id': 1, 'book_no': 'FC-LOOM-VER-3-V2-在册示范', 'version': 2, 'status': 'promoted', 'promoted_at': '2026-12-09 17:37:11', 'shift_code': 'LOOM-VER-3', 'loom_id': 1, 'actor': 'loom01', 'claim_key': 'demo-loom-ver-3-v2-formal', 'version_registered': True, 'registration_status': 'registered', 'book_valid': True}"
+    },
+    {
+      "name": "废块匣：canonical 拦截记录存在且明细含 LOOM-VER-3/v10",
+      "ok": true,
+      "detail": "scrap_id=5"
+    },
+    {
+      "name": "废块匣：争用+canonical 共留下至少 3 条升册门拦截",
+      "ok": true,
+      "detail": "gate_v10_records=3"
+    },
+    {
+      "name": "版本登记面→门闸：拒写灯锁存点亮",
+      "ok": true,
+      "detail": "reject_count=3"
+    },
+    {
+      "name": "门闸最近一次拒写定格为 canonical LOOM-VER-3/v10",
+      "ok": true,
+      "detail": "{\"id\": 4, \"decided_at\": \"2026-12-09 17:37:12\", \"shift_code\": \"LOOM-VER-3\", \"actor\": \"loom01\", \"loom_id\": 3, \"version\": 10, \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"decision\": \"reject\", \"reason_code\": \"version_unregistered\", \"detail\": \"{\\\"stage\\\": \\\"promotion_version_gate\\\", \\\"shift_code"
+    },
+    {
+      "name": "温升板：v10 低温但齐套判定为红（阻断原因 version_unregistered）",
+      "ok": true,
+      "detail": "{\"id\": 2, \"loom_id\": 3, \"mem_kb\": 64, \"threshold_kb\": 1024, \"thermal_ok\": true, \"version\": 10, \"version_registered\": false, \"kit_green\": false, \"kit_ready\": false, \"blocked_reason\": \"version_unregistered\", \"xor_digest_hex\": \"00000000000000000000000000000000\"}"
+    },
+    {
+      "name": "温升板读侧同源：板行 kit_green=0 且 version_registered=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "温升板：已登记 v2 + 低温 => 齐套绿",
+      "ok": true,
+      "detail": "{\"id\": 3, \"loom_id\": 1, \"mem_kb\": 128, \"threshold_kb\": 1024, \"thermal_ok\": true, \"version\": 2, \"version_registered\": true, \"kit_green\": true, \"kit_ready\": true, \"blocked_reason\": null, \"xor_digest_hex\": \"\"}"
+    },
+    {
+      "name": "压测服务器启动",
+      "ok": true,
+      "detail": "port=14921"
+    },
+    {
+      "name": "压测B1 零失败：64 个未登记升册全部 409/version_unregistered",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "压测B1 正式行零增",
+      "ok": true,
+      "detail": "formal 0 -> 0"
+    },
+    {
+      "name": "压测B1 每条拒写均落废块匣拦截",
+      "ok": true,
+      "detail": "scrap delta=64"
+    },
+    {
+      "name": "预算B1 p95 ≤ 800ms",
+      "ok": true,
+      "detail": "p95=327.3ms"
+    },
+    {
+      "name": "预算B1 p99 ≤ 1500ms",
+      "ok": true,
+      "detail": "p99=355.1ms"
+    },
+    {
+      "name": "预算B1 墙钟 ≤ 10s",
+      "ok": true,
+      "detail": "wall=0.44s"
+    },
+    {
+      "name": "压测B1b 零失败：200 突发未登记升册全部硬拒",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "压测B1b 突发后正式行仍零增",
+      "ok": true,
+      "detail": "formal=0"
+    },
+    {
+      "name": "压测B1b 200 条拒写全部入废块匣",
+      "ok": true,
+      "detail": "scrap total delta=264"
+    },
+    {
+      "name": "预算B1b 突发墙钟 ≤ 15s",
+      "ok": true,
+      "detail": "wall=1.23s"
+    },
+    {
+      "name": "预算B1b 突发 p95 ≤ 3000ms（防病理卡顿）",
+      "ok": true,
+      "detail": "p95=1072.0ms"
+    },
+    {
+      "name": "压测B2 零失败：128 个已登记升册全部 200 成功",
+      "ok": true,
+      "detail": "failures=0"
+    },
+    {
+      "name": "压测B2 正式行恰好 +128 且 formal_id 全唯一",
+      "ok": true,
+      "detail": "formal 0 -> 128, distinct_ids=128"
+    },
+    {
+      "name": "预算B2 p95 ≤ 1000ms",
+      "ok": true,
+      "detail": "p95=642.5ms"
+    },
+    {
+      "name": "预算B2 墙钟 ≤ 20s",
+      "ok": true,
+      "detail": "wall=0.76s"
+    },
+    {
+      "name": "压测B3 同主张 32 争用：恰好 1 个晋升成功",
+      "ok": true,
+      "detail": "winners=1"
+    },
+    {
+      "name": "压测B3 其余 31 个幂等拒绝且无 5xx/异常",
+      "ok": true,
+      "detail": "dupes=31 statuses=[200, 409]"
+    },
+    {
+      "name": "压测B3 正式行仅 +1",
+      "ok": true,
+      "detail": "formal 128 -> 129"
+    }
+  ],
+  "demo_snapshot": {
+    "base_url": "http://127.0.0.1:14920",
+    "formal_count_before": 0,
+    "versions_before": [
+      {
+        "version": 1,
+        "label": "黑匣v1",
+        "registered": 1
+      },
+      {
+        "version": 2,
+        "label": "黑匣v2",
+        "registered": 1
+      },
+      {
+        "version": 3,
+        "label": "黑匣v3",
+        "registered": 1
+      }
+    ],
+    "canonical": {
+      "status": 409,
+      "body": {
+        "ok": false,
+        "decision": "rejected",
+        "error": "version_unregistered",
+        "reason": "version_unregistered",
+        "version": 10,
+        "shift_code": "LOOM-VER-3",
+        "trace_id": 2,
+        "book_no": "FC-LOOM-VER-3-XORLOOM10",
+        "scrap_id": 5,
+        "gate_decision_id": 4,
+        "reject_lit": true,
+        "message": "黑匣版本未登记，版本门拒写：正式切削册零增，拦截已入废块匣"
+      }
+    },
+    "formal_count_after": 1,
+    "formals": [
+      {
+        "id": 1,
+        "trace_id": 1,
+        "book_no": "FC-LOOM-VER-3-V2-在册示范",
+        "version": 2,
+        "status": "promoted",
+        "promoted_at": "2026-12-09 17:37:11",
+        "shift_code": "LOOM-VER-3",
+        "loom_id": 1,
+        "actor": "loom01",
+        "claim_key": "demo-loom-ver-3-v2-formal",
+        "version_registered": true,
+        "registration_status": "registered",
+        "book_valid": true
+      }
+    ],
+    "gate_status": {
+      "reject_lit": true,
+      "lamp": "reject",
+      "reject_count": 3,
+      "allow_count": 1,
+      "last_decision": {
+        "id": 4,
+        "decided_at": "2026-12-09 17:37:12",
+        "shift_code": "LOOM-VER-3",
+        "actor": "loom01",
+        "loom_id": 3,
+        "version": 10,
+        "trace_id": 2,
+        "book_no": "FC-LOOM-VER-3-XORLOOM10",
+        "decision": "reject",
+        "reason_code": "version_unregistered",
+        "detail": "{\"stage\": \"promotion_version_gate\", \"shift_code\": \"LOOM-VER-3\", \"actor\": \"loom01\", \"loom_id\": 3, \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"version\": 10, \"gate_reason\": \"version_unregistered\", \"preview_ok\": false}",
+        "detail_json": {
+          "stage": "promotion_version_gate",
+          "shift_code": "LOOM-VER-3",
+          "actor": "loom01",
+          "loom_id": 3,
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "version": 10,
+          "gate_reason": "version_unregistered",
+          "preview_ok": false
+        }
+      },
+      "last_rejection": {
+        "id": 4,
+        "decided_at": "2026-12-09 17:37:12",
+        "shift_code": "LOOM-VER-3",
+        "actor": "loom01",
+        "loom_id": 3,
+        "version": 10,
+        "trace_id": 2,
+        "book_no": "FC-LOOM-VER-3-XORLOOM10",
+        "decision": "reject",
+        "reason_code": "version_unregistered",
+        "detail": "{\"stage\": \"promotion_version_gate\", \"shift_code\": \"LOOM-VER-3\", \"actor\": \"loom01\", \"loom_id\": 3, \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"version\": 10, \"gate_reason\": \"version_unregistered\", \"preview_ok\": false}",
+        "detail_json": {
+          "stage": "promotion_version_gate",
+          "shift_code": "LOOM-VER-3",
+          "actor": "loom01",
+          "loom_id": 3,
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "version": 10,
+          "gate_reason": "version_unregistered",
+          "preview_ok": false
+        }
+      },
+      "recent": [
+        {
+          "id": 4,
+          "decided_at": "2026-12-09 17:37:12",
+          "shift_code": "LOOM-VER-3",
+          "actor": "loom01",
+          "loom_id": 3,
+          "version": 10,
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "decision": "reject",
+          "reason_code": "version_unregistered",
+          "detail": "{\"stage\": \"promotion_version_gate\", \"shift_code\": \"LOOM-VER-3\", \"actor\": \"loom01\", \"loom_id\": 3, \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"version\": 10, \"gate_reason\": \"version_unregistered\", \"preview_ok\": false}",
+          "detail_json": {
+            "stage": "promotion_version_gate",
+            "shift_code": "LOOM-VER-3",
+            "actor": "loom01",
+            "loom_id": 3,
+            "trace_id": 2,
+            "book_no": "FC-LOOM-VER-3-XORLOOM10",
+            "version": 10,
+            "gate_reason": "version_unregistered",
+            "preview_ok": false
+          }
+        },
+        {
+          "id": 3,
+          "decided_at": "2026-12-09 17:37:12",
+          "shift_code": "LOOM-VER-3",
+          "actor": "loom01",
+          "loom_id": 10,
+          "version": 10,
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "decision": "reject",
+          "reason_code": "version_unregistered",
+          "detail": "{\"stage\": \"promotion_version_gate\", \"shift_code\": \"LOOM-VER-3\", \"actor\": \"loom01\", \"loom_id\": 10, \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"version\": 10, \"gate_reason\": \"version_unregistered\", \"preview_ok\": false}",
+          "detail_json": {
+            "stage": "promotion_version_gate",
+            "shift_code": "LOOM-VER-3",
+            "actor": "loom01",
+            "loom_id": 10,
+            "trace_id": 2,
+            "book_no": "FC-LOOM-VER-3-XORLOOM10",
+            "version": 10,
+            "gate_reason": "version_unregistered",
+            "preview_ok": false
+          }
+        },
+        {
+          "id": 2,
+          "decided_at": "2026-12-09 17:37:12",
+          "shift_code": "LOOM-VER-3",
+          "actor": "loom01",
+          "loom_id": 11,
+          "version": 10,
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "decision": "reject",
+          "reason_code": "version_unregistered",
+          "detail": "{\"stage\": \"promotion_version_gate\", \"shift_code\": \"LOOM-VER-3\", \"actor\": \"loom01\", \"loom_id\": 11, \"trace_id\": 2, \"book_no\": \"FC-LOOM-VER-3-XORLOOM10\", \"version\": 10, \"gate_reason\": \"version_unregistered\", \"preview_ok\": false}",
+          "detail_json": {
+            "stage": "promotion_version_gate",
+            "shift_code": "LOOM-VER-3",
+            "actor": "loom01",
+            "loom_id": 11,
+            "trace_id": 2,
+            "book_no": "FC-LOOM-VER-3-XORLOOM10",
+            "version": 10,
+            "gate_reason": "version_unregistered",
+            "preview_ok": false
+          }
+        },
+        {
+          "id": 1,
+          "decided_at": "2026-12-09 17:37:11",
+          "shift_code": "LOOM-VER-3",
+          "actor": "loom01",
+          "loom_id": 1,
+          "version": 2,
+          "trace_id": 1,
+          "book_no": "FC-LOOM-VER-3-V2-在册示范",
+          "decision": "allow",
+          "reason_code": "ok",
+          "detail": "{\"stage\": \"promotion\", \"formal_id\": 1, \"claim_key\": \"demo-loom-ver-3-v2-formal\"}",
+          "detail_json": {
+            "stage": "promotion",
+            "formal_id": 1,
+            "claim_key": "demo-loom-ver-3-v2-formal"
+          }
+        }
+      ]
+    },
+    "scrap_gate_v10_count": 3,
+    "contention_results": [
+      {
+        "status": 409,
+        "body": {
+          "ok": false,
+          "decision": "rejected",
+          "error": "version_unregistered",
+          "reason": "version_unregistered",
+          "version": 10,
+          "shift_code": "LOOM-VER-3",
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "scrap_id": 4,
+          "gate_decision_id": 3,
+          "reject_lit": true,
+          "message": "黑匣版本未登记，版本门拒写：正式切削册零增，拦截已入废块匣"
+        }
+      },
+      {
+        "status": 409,
+        "body": {
+          "ok": false,
+          "decision": "rejected",
+          "error": "version_unregistered",
+          "reason": "version_unregistered",
+          "version": 10,
+          "shift_code": "LOOM-VER-3",
+          "trace_id": 2,
+          "book_no": "FC-LOOM-VER-3-XORLOOM10",
+          "scrap_id": 3,
+          "gate_decision_id": 2,
+          "reject_lit": true,
+          "message": "黑匣版本未登记，版本门拒写：正式切削册零增，拦截已入废块匣"
+        }
+      }
+    ],
+    "contention_wall_s": 0.0815,
+    "heat_unregistered": {
+      "id": 2,
+      "loom_id": 3,
+      "mem_kb": 64,
+      "threshold_kb": 1024,
+      "thermal_ok": true,
+      "version": 10,
+      "version_registered": false,
+      "kit_green": false,
+      "kit_ready": false,
+      "blocked_reason": "version_unregistered",
+      "xor_digest_hex": "00000000000000000000000000000000"
+    },
+    "heat_registered": {
+      "id": 3,
+      "loom_id": 1,
+      "mem_kb": 128,
+      "threshold_kb": 1024,
+      "thermal_ok": true,
+      "version": 2,
+      "version_registered": true,
+      "kit_green": true,
+      "kit_ready": true,
+      "blocked_reason": null,
+      "xor_digest_hex": ""
+    },
+    "trace_t10": {
+      "id": 2,
+      "preview_ok": false,
+      "spindle_id": 0,
+      "tooth_count": 0
+    }
+  },
+  "stress": {
+    "db": "/tmp/xl10_stress_rm8yfchz/stress.sqlite",
+    "tmp_dir": "/tmp/xl10_stress_rm8yfchz",
+    "reject_sla": {
+      "n": 64,
+      "wall_s": 0.438,
+      "p50_ms": 246.0,
+      "p95_ms": 327.3,
+      "p99_ms": 355.1,
+      "max_ms": 386.6,
+      "bad": 0
+    },
+    "reject_burst": {
+      "n": 200,
+      "wall_s": 1.231,
+      "p50_ms": 886.2,
+      "p95_ms": 1072.0,
+      "p99_ms": 1106.7,
+      "max_ms": 1111.3,
+      "bad": 0
+    },
+    "promote_storm": {
+      "n": 128,
+      "wall_s": 0.757,
+      "p50_ms": 461.0,
+      "p95_ms": 642.5,
+      "p99_ms": 664.4,
+      "max_ms": 678.8,
+      "failures": 0,
+      "distinct_formal_ids": 128
+    },
+    "claim_contention": {
+      "n": 32,
+      "wall_s": 0.49,
+      "p95_ms": 462.9,
+      "winners": 1,
+      "duplicates": 31
+    },
+    "final_formal_count": 129,
+    "final_gate_decisions": 424,
+    "server_stopped": true
+  },
+  "budget": {
+    "reject_sla_n": 64,
+    "reject_p95_ms": 800.0,
+    "reject_p99_ms": 1500.0,
+    "reject_wall_s": 10.0,
+    "reject_burst_n": 200,
+    "reject_burst_wall_s": 15.0,
+    "reject_burst_p95_ms": 3000.0,
+    "promote_storm_n": 128,
+    "promote_p95_ms": 1000.0,
+    "promote_wall_s": 20.0,
+    "claim_contend_n": 32
+  }
+}

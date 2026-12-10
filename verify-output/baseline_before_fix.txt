@@ -1,0 +1,17 @@
+login: 200 主轴织工
+canonical trace_id: 2 preview_ok: True frame version: 2
+
+[复现条件] 班次=LOOM-VER-3 版本戳=10 未登记；升册前正式行数=0
+
+[现象甲] POST /api/spindle/formal/propose -> 200 {"ok": true, "formal_id": 1, "status": "draft"}
+[现象甲] 升册后正式行数=1  增量=1（期望修复后为 0）
+[现象甲] 正式册行: [{"id": 1, "trace_id": 2, "book_no": "FC-LOOM-VER-3-V10", "version": 10, "status": "draft", "promoted_at": null}]
+[现象甲] 废块匣 version_unregistered 拦截记录数=0（修复前应为 0）
+[门闸模块直接判定] version_gate.is_version_allowed(10) = False （闸本身认识未登记，但升册动作面根本没调用它）
+
+[现象丙] 双织机并发升册结果: [{"ok": true, "formal_id": 3, "status": "draft"}, {"ok": true, "formal_id": 2, "status": "draft"}]
+[现象丙] 争用后正式行数=3（争用前 1，新增 2；修复后期望增量 0）
+
+[现象乙] 低温采样返回 kit_green = True （内存远低于阈 => 温升面绿）
+[现象乙] 板行字段: {"id": 2, "loom_id": 3, "mem_kb": 128, "threshold_kb": 1024, "xor_digest_hex": "00000000000000000000000000000000", "kit_green": 1, "sampled_at": "2026-12-09 16:14:38"}
+[现象乙] 板上没有任何版本登记维度 -> 未登记版本可被呈现为齐套绿（假绿）
